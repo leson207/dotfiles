@@ -1,30 +1,23 @@
 return {
 	"neovim/nvim-lspconfig",
-	lazy=true,
-	event="VeryLazy",
 	opts = {
 		servers = {
 			clangd = {
 				cmd = {
 					"clangd",
-					"-j=8",
-					"--pch-storage=memory",
-					"--background-index",
+					-- "-j=8",
+                    "--query-driver=/usr/bin/gcc,/usr/bin/g++,/usr/bin/*-linux-gnu-gcc,/usr/bin/*-linux-gnu-g++",
+
+					-- "--pch-storage=memory",
 					"--background-index-priority=background",
 
-					"--pretty",
-					"--log=info",
 					"--clang-tidy",
-					"--header-insertion=never",
-					"--completion-parse=always",
 					"--completion-style=bundled",
 					"--function-arg-placeholders=0",
-					"--experimental-modules-support",
+
 					"--fallback-style=gnu",
 				},
 				init_options = {
-					usePlaceholders = true,
-					completeUnimported = true,
 					clangdFileStatus = true,
 				},
 			},

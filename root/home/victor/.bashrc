@@ -8,17 +8,11 @@
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 
-export NVIM_APPNAME=lazyvim
-export HISTCONTROL=ignoredups:erasedups
+export NVIM_APPNAME = lazyvim
+export HISTCONTROL = ignoredups:erasedups
 
 eval "$(zoxide init bash)"
 eval "$(starship init bash)"
-# # ┌────────────────────────────────────────────────────────────┐
-# # │ Source system-wide settings                                │
-# # └────────────────────────────────────────────────────────────┘
-# if [ -f /etc/bashrc ]; then
-#     . /etc/bashrc
-# fi
 
 # # ┌────────────────────────────────────────────────────────────┐
 # # │ User PATH setup                                            │
@@ -28,20 +22,3 @@ eval "$(starship init bash)"
 # fi
 # export PATH=/usr/lib64/openmpi/bin:$PATH
 # export FONTCONFIG_PATH=/etc/fonts
-
-# # ┌────────────────────────────────────────────────────────────┐
-# # │ Load custom config files from ~/.bashrc.d/                 │
-# # └────────────────────────────────────────────────────────────┘
-# if [ -d ~/.bashrc.d ]; then
-#     for rc in ~/.bashrc.d/*; do
-#         [ -f "$rc" ] && . "$rc"
-#     done
-# fi
-# unset rc
-
-# [[ $PS1 &&
-#   ! ${BASH_COMPLETION_VERSINFO:-} &&
-#   -f /usr/share/bash-completion/bash_completion ]] &&
-#     . /usr/share/bash-completion/bash_completion
-#
-# source /usr/share/blesh/ble.sh

@@ -5,3 +5,17 @@ window-rule {
     default-column-width { fixed 1200; }
     default-window-height { fixed 750; }
 }
+
+window-rule {
+    match app-id="megasync"
+
+    open-floating true
+
+    min-width 300
+    max-width 300
+    min-height 500
+    max-height 500
+
+    default-column-width { fixed 900; }
+    default-window-height { fixed 600; }
+}

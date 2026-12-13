@@ -2,9 +2,20 @@ from src.recipe.schema import EXTRA, USER, Recipe
 
 display_manager=Recipe(
     pkg=[
-        ["sddm", EXTRA],
-        ["sddm-astronaut-theme", USER]
+        # ["sddm", EXTRA],
+        # ["sddm-astronaut-theme", USER],
+
+        ["noctalia-greeter", EXTRA],
     ],
+    config=[
+        "/etc/greetd/config.toml",
+
+        ["sudo", "pacman", "-Syu", "noctalia-greeter"],
+        ["sudo", "systemctl", "enable", "greetd"],
+        ["sudo", "systemd-tmpfiles", "--create noctalia-greeter.conf"],
+        ["sudo", "noctalia-greeter-apply-appearance", "--setup-system"],
+        ["sudo", "env", "GREETER_USER=victor", "noctalia-greeter-apply-appearance", "--setup-system"]
+    ]
 )
 
 window_compositor=Recipe(
@@ -13,10 +24,10 @@ window_compositor=Recipe(
         ["xwayland-satellite", EXTRA],
         ["xdg-desktop-portal-gtk", EXTRA],
 
-        ["dms-shell", EXTRA],
-        # ["dankcalendar-bin", USER],
-        ["dsearch-bin", USER],
-        ["dgop", EXTRA],
+        ["dux-shell", EXTRA],
+        # ["dux-calendar-bin", USER],
+        ["dux-search-bin", USER],
+        ["dux-gop", EXTRA],
 
         ["wl-clip-persist", EXTRA],
 

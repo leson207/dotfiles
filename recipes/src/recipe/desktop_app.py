@@ -93,6 +93,31 @@ file=Box(
 
         ["yazi", EXTRA],
 
+        ["luciole", EXTRA],
+
+        ["thunar", EXTRA],
+        ["thunar-archive-plugin", EXTRA],
+
+        ["xdg-user-dirs", EXTRA],
+
+        ["tumbler", EXTRA],
+        # ["libgsf", EXTRA],
+        ["poppler-glib", EXTRA],
+        ["ffmpegthumbnailer", EXTRA],
+    ],
+    configs=[
+        ["systemctl", "--user", "enable", "tumblerd"],
+        ["systemctl", "--user", "enable", "xdg-user-dirs"],
+    ],
+    auto_start=[["thunar", "--daemon"]],
+)
+
+file=Box(
+    pkgs=[
+        ["gvfs", EXTRA],
+
+        ["yazi", EXTRA],
+
         ["thunar", EXTRA],
         ["thunar-archive-plugin", EXTRA],
 
